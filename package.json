@@ -1,0 +1,14 @@
+{
+  "name": "openpicluster-landingpage",
+  "private": true,
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./assets/tailwind.css -o ./assets/styles.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./assets/tailwind.css -o ./assets/styles.css --watch --minify"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.3.5"
+  }
+}
