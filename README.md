@@ -1,4 +1,4 @@
-# OpenPi Cluster - Landing Page
+# landingpage 
 
 ![OpenPi Cluster](assets/img/openpicluster.svg)
 
