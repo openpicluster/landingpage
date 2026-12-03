@@ -6,6 +6,7 @@ baseURL = "/"
 locale = "de"
 title = "OpenPiCluster"
 disableKinds = ["taxonomy", "term"]
+relativeURLs = true
 
 [[module.mounts]]
 source = "templates"
