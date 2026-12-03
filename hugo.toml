@@ -1,0 +1,21 @@
+# Hugo configuration
+# Directory structure: https://gohugo.io/getting-started/directory-structure/
+# Module mounts:       https://gohugo.io/configuration/module/#mounts
+
+baseURL = "/"
+locale = "de"
+title = "OpenPiCluster"
+disableKinds = ["taxonomy", "term"]
+
+[[module.mounts]]
+  source = "templates"
+  target = "layouts"
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+[[module.mounts]]
+  source = "assets"
+  target = "static/assets"
+  files = ["! tailwind.css"]
