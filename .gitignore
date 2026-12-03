@@ -1,2 +1,6 @@
 # Build artifacts
 node_modules/
+
+# Hugo
+public/
+.hugo_build.lock
