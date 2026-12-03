@@ -5,7 +5,7 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "build:css": "npx @tailwindcss/cli -i ./assets/tailwind.css -o ./assets/styles.css --minify",
-    "watch:css": "npx @tailwindcss/cli -i ./assets/tailwind.css -o ./assets/styles.css --watch --minify"
+    "watch:css": "npx @tailwindcss/cli -i ./assets/tailwind.css -o ./assets/styles.css --watch=always --minify"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5"
