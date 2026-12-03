@@ -8,14 +8,14 @@ title = "OpenPiCluster"
 disableKinds = ["taxonomy", "term"]
 
 [[module.mounts]]
-  source = "templates"
-  target = "layouts"
+source = "templates"
+target = "layouts"
 
 [[module.mounts]]
-  source = "assets"
-  target = "assets"
+source = "assets"
+target = "assets"
 
 [[module.mounts]]
-  source = "assets"
-  target = "static/assets"
-  files = ["! tailwind.css"]
+source = "assets"
+target = "static/assets"
+files = ["! tailwind.css"]
