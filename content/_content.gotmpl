@@ -1,0 +1,6 @@
+{{ range os.ReadDir "templates/partials/pages" }}
+  {{ if not .IsDir }}
+    {{ $name := strings.TrimSuffix ".html" .Name }}
+    {{ $.AddPage (dict "kind" "page" "path" $name "title" ($name | humanize)) }}
+  {{ end }}
+{{ end }}
