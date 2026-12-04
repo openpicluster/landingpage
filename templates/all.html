@@ -1,24 +1,22 @@
 {{ $name := cond .IsHome "home" (path.Base .Path) }}
 <!doctype html>
 <html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }} · OpenPiCluster</title>
+    <link href="/assets/styles.css" rel="stylesheet" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }} · OpenPiCluster</title>
-  <link href="/assets/styles.css" rel="stylesheet" />
-</head>
+  <body class="flex min-h-screen flex-col bg-base-100 text-base-content">
+    <header class="border-b border-base-200 px-4 py-4">
+      <a href="/" class="text-lg font-semibold tracking-tight">openpicluster</a>
+    </header>
 
-<body class="flex min-h-screen flex-col bg-base-100 text-base-content">
-  <header class="border-b border-base-200 px-4 py-4">
-    <a href="/" class="text-lg font-semibold tracking-tight">openpicluster</a>
-  </header>
+    {{ partial (printf "pages/%s.html" $name) . }}
 
-  {{ partial (printf "pages/%s.html" $name) . }}
-
-  <footer class="p-4 text-center text-sm text-base-content/40">
-    &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Title }}
-  </footer>
-</body>
-
+    <footer class="p-4 text-center text-sm text-base-content/40">
+      &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Title }}
+    </footer>
+  </body>
 </html>
