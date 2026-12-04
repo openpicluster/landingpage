@@ -8,14 +8,16 @@
     <link href="/assets/styles.css" rel="stylesheet" />
   </head>
 
-  <body class="flex min-h-screen flex-col bg-base-100 text-base-content">
-    <header class="border-b border-base-200 px-4 py-4">
-      <a href="/" class="text-lg font-semibold tracking-tight">openpicluster</a>
+  <body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased">
+    <header class="border-b border-base-300/70 px-6 py-5 sm:px-8">
+      <a href="/" class="font-mono text-sm font-semibold tracking-tight">openpicluster</a>
     </header>
 
     {{ partial (printf "pages/%s.html" $name) . }}
 
-    <footer class="p-4 text-center text-sm text-base-content/40">
+    <footer
+      class="border-t border-base-300/70 px-6 py-5 text-center font-mono text-xs text-base-content/45"
+    >
       &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Title }}
     </footer>
   </body>

@@ -3,5 +3,5 @@
 @source not "./styles.css";
 
 @plugin "daisyui" {
-  themes: light --default;
+  themes: nord --default;
 }
