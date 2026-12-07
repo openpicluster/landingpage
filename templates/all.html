@@ -9,8 +9,37 @@
   </head>
 
   <body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased">
-    <header class="border-b border-base-300/70 px-6 py-5 sm:px-8">
-      <a href="/" class="font-mono text-sm font-semibold tracking-tight">openpicluster</a>
+    <header class="sticky top-4 z-50 flex justify-center px-4">
+      <nav
+        class="flex items-center gap-5 rounded-full border border-base-300/70 bg-base-100/80 p-1.5 font-mono text-xs shadow-sm backdrop-blur"
+      >
+        <a href="/" class="flex h-8 items-center rounded-full px-4 font-semibold tracking-tight">
+          openpicluster
+        </a>
+
+        <span class="h-4 w-px bg-base-300"></span>
+
+        <ul class="flex items-center gap-5 text-base-content/60">
+          <li>
+            <a
+              href="https://github.com/openpicluster/pi-cluster"
+              target="_blank"
+              rel="noopener"
+              class="transition-colors hover:text-base-content"
+              >github</a
+            >
+          </li>
+        </ul>
+
+        <span class="h-4 w-px bg-base-300"></span>
+
+        <a
+          href="/#contact"
+          class="flex h-8 items-center rounded-full border border-base-300/70 bg-base-200 px-4 text-base-content/80 transition-colors hover:bg-base-300"
+        >
+          contact
+        </a>
+      </nav>
     </header>
 
     {{ partial (printf "pages/%s.html" $name) . }}
