@@ -1,0 +1,19 @@
+[[chapters]]
+label = "01"
+title = "Distributed systems you can touch."
+text = "A compact Raspberry Pi cluster where you can run, scale and break real distributed systems. And when something breaks, it is back in minutes."
+
+[[chapters]]
+label = "02"
+title = "You learn distributed systems by breaking them."
+text = "Slides and simulators only get you so far. Real servers are expensive, shared and scary to touch. The Pi cluster sits in between: real hardware, real network, real failures, at a fraction of the cost."
+
+[[chapters]]
+label = "03"
+title = "Experiments that take minutes, not weeks."
+text = "Switch off a node and watch the system recover. Spread an application across nodes and find the real bottleneck. Watch load, health and temperature of every node live. Follow how nodes talk to each other through a real switch."
+
+[[chapters]]
+label = "04"
+title = "Broke a node? No problem."
+text = "Every node is replaceable by design. Flash a fresh image, boot it, and the node sets itself up: users, packages and network, exactly as before. Minutes later it is back in the cluster, and nobody had to touch a config file."
