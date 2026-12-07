@@ -1,30 +1,469 @@
-<main class="relative isolate flex flex-1 items-center overflow-hidden px-6 py-20 sm:px-8">
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,currentColor_1px,transparent_1px)] bg-[size:24px_24px] text-base-300 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
-  ></div>
+<main class="flex-1 overflow-x-clip">
+  <section class="hero relative min-h-[92svh] overflow-hidden pt-28 pb-16 sm:pt-32">
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(0,0,0,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.06)_1px,transparent_1px)] bg-[size:34px_34px]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 top-0 -z-10 h-40 bg-[radial-gradient(ellipse_at_top,rgba(87,151,117,0.30),transparent_70%)]"
+    ></div>
 
-  <div class="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
-    <h1
-      class="font-mono text-3xl font-semibold tracking-tighter min-[360px]:text-4xl sm:text-6xl md:text-7xl"
+    <div
+      class="hero-content mx-auto grid w-full max-w-6xl gap-10 px-6 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-end lg:gap-16"
     >
-      <span class="text-base-content/40">open</span><span class="text-base-content">pi</span
-      ><span class="text-base-content/40">cluster</span>
-    </h1>
+      <div>
+        <p
+          class="max-w-[17ch] text-4xl leading-[0.98] font-black tracking-tight sm:text-5xl lg:text-7xl"
+        >
+          Distributed systems, taught on <span class="text-success">real hardware.</span>
+        </p>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-base-content/75 sm:text-xl">
+          OpenPiCluster is a desk-sized 5-node Raspberry Pi 5 lab used each semester. Not slides.
+          Not simulators. Real network, real latency, real failures.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="aura aura-sm aura-glow">
+            <a href="#drill" class="btn btn-success">Try the failure drill</a>
+          </div>
+          <a href="#rig" class="btn btn-ghost">Inspect the rig</a>
+        </div>
 
-    <p class="mt-6 max-w-2xl text-base leading-relaxed text-base-content/65 sm:text-lg">
-      Small nodes, big ideas. The landing page for your Raspberry Pi cluster.
-    </p>
+        <div class="mt-8 flex flex-wrap gap-2">
+          <span class="badge badge-sm badge-soft">5x Raspberry Pi 5 (8 GB)</span>
+          <span class="badge badge-sm badge-soft">1x PoE switch</span>
+          <span class="badge badge-sm badge-soft">compact enclosure</span>
+        </div>
+      </div>
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="mailto:mail@openpicluster.io" class="btn btn-neutral btn-sm h-11 px-5">Contact</a>
-      <a
-        href="https://github.com/openpicluster"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-ghost btn-sm h-11 border-base-300 bg-base-100/80 px-5 hover:border-base-content/30 hover:bg-base-200"
-        >GitHub</a
+      <div
+        class="relative rounded-box border border-base-content/10 bg-base-100/85 p-5 shadow-2xl backdrop-blur sm:p-6"
       >
+        <div class="mb-4 flex items-center justify-between">
+          <p class="text-sm font-semibold tracking-wide">Cluster status</p>
+          <span class="badge badge-sm badge-success">live-ish</span>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          {{ range seq 5 }}
+          <article class="card card-border bg-base-100">
+            <div class="card-body gap-2 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="card-title text-base">{{ printf "rpi-%02d" . }}</h3>
+                <span class="inline-flex size-2.5 rounded-full bg-success"></span>
+              </div>
+              <p class="text-sm text-base-content/65">Pi 5 / 8 GB / online</p>
+              <div class="h-1 w-full rounded-full bg-base-200">
+                <div
+                  class="h-1 rounded-full bg-success"
+                  style="width: {{ add 55 (mul . 7) }}%"
+                ></div>
+              </div>
+            </div>
+          </article>
+          {{ end }}
+        </div>
+
+        <div class="mt-4 rounded-box border border-base-content/10 bg-base-200/70 p-4">
+          <p class="font-mono text-xs text-base-content/70">switch uplink</p>
+          <div class="mt-2 flex gap-1.5">
+            {{ range seq 5 }}<span class="h-3 w-6 rounded-sm bg-success"></span>{{ end }}
+            <span class="h-3 w-6 rounded-sm bg-base-300"></span>
+            <span class="h-3 w-6 rounded-sm bg-base-300"></span>
+            <span class="h-3 w-6 rounded-sm bg-base-content/30"></span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section id="rig" class="relative py-20 sm:py-24">
+    <div
+      class="mx-auto grid w-full max-w-6xl gap-10 px-6 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14"
+    >
+      <div class="rounded-box border border-base-content/10 bg-base-200/45 p-6 sm:p-8">
+        <p class="font-mono text-xs tracking-[0.16em] text-base-content/60 uppercase">
+          hardware sketch
+        </p>
+        <h2 class="mt-3 max-w-[16ch] text-3xl leading-tight font-bold tracking-tight sm:text-5xl">
+          A cluster you can point at, power-cycle, and understand.
+        </h2>
+
+        <div class="mt-8 grid grid-cols-6 gap-3">
+          <div class="col-span-6 rounded-box border border-base-content/10 bg-base-100 p-3">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold">PoE switch</p>
+              <span class="badge badge-sm">uplink stable</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {{ range seq 5 }}<span class="h-2.5 w-7 rounded-sm bg-success"></span>{{ end }}
+              <span class="h-2.5 w-7 rounded-sm bg-base-300"></span>
+              <span class="h-2.5 w-7 rounded-sm bg-base-300"></span>
+              <span class="h-2.5 w-7 rounded-sm bg-base-content/40"></span>
+            </div>
+          </div>
+
+          {{ range seq 5 }}
+          <div class="col-span-2 rounded-box border border-base-content/10 bg-base-100 p-3">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-medium">{{ printf "rpi-%02d" . }}</p>
+              <span class="size-2 rounded-full bg-success"></span>
+            </div>
+            <p class="mt-1 text-xs text-base-content/65">Pi 5 / 8 GB</p>
+            <div class="mt-2 h-1 rounded-full bg-base-200">
+              <div
+                class="h-1 rounded-full bg-success"
+                style="width: {{ add 40 (mul . 10) }}%"
+              ></div>
+            </div>
+          </div>
+          {{ end }}
+        </div>
+
+        <p class="mt-7 max-w-xl text-base leading-relaxed text-base-content/75">
+          This is the sweet spot: cheaper and less intimidating than server hardware, but honest
+          enough that distributed systems behave like distributed systems.
+        </p>
+      </div>
+
+      <div class="space-y-5 lg:pt-24">
+        <div class="rounded-box border border-base-content/10 bg-base-100 p-5">
+          <p class="text-xs font-semibold tracking-[0.14em] text-base-content/60 uppercase">
+            material list
+          </p>
+          <ul class="mt-3 space-y-3">
+            <li class="flex items-center justify-between border-b border-base-200 pb-2">
+              <span>Raspberry Pi 5 nodes</span>
+              <span class="font-semibold">5x</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-base-200 pb-2">
+              <span>RAM per node</span>
+              <span class="font-semibold">8 GB</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-base-200 pb-2">
+              <span>PoE switch</span>
+              <span class="font-semibold">1x</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span>enclosure</span>
+              <span class="font-semibold">compact</span>
+            </li>
+          </ul>
+        </div>
+
+        <blockquote class="rounded-box border border-base-content/10 bg-success/10 p-5">
+          <p class="text-sm leading-relaxed text-base-content/80">
+            "Real network, real latency, real failures" is not marketing copy here; it is what
+            students see in their first lab hour.
+          </p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="drill" class="relative bg-base-200/55 py-20 sm:py-24">
+    <div class="mx-auto w-full max-w-6xl px-6 sm:px-8">
+      <div class="grid gap-7 lg:grid-cols-[0.94fr_1.06fr] lg:items-start">
+        <div class="lg:sticky lg:top-28">
+          <h2 class="max-w-[14ch] text-3xl leading-tight font-black tracking-tight sm:text-5xl">
+            Break one node. Watch recovery become muscle memory.
+          </h2>
+          <p class="mt-5 max-w-lg text-lg leading-relaxed text-base-content/75">
+            When a node dies, it gets reflashed with Raspberry Pi OS Lite. cloud-init handles setup.
+            Minutes later, it rejoins the cluster.
+          </p>
+          <div class="mt-7 rounded-box border border-base-content/10 bg-base-100 p-4">
+            <p class="font-mono text-xs text-base-content/65">recovery timeline</p>
+            <ol class="mt-3 space-y-2 text-sm">
+              <li><span class="text-success">01</span> power off / failure reproduced</li>
+              <li><span class="text-success">02</span> reflash Raspberry Pi OS Lite</li>
+              <li><span class="text-success">03</span> cloud-init autoconfigures node</li>
+              <li><span class="text-success">04</span> node returns to service</li>
+            </ol>
+          </div>
+        </div>
+
+        <div
+          id="drill-demo"
+          class="rounded-box border border-base-content/10 bg-base-100 p-5 shadow-xl sm:p-7"
+        >
+          <div class="flex items-center justify-between">
+            <p class="font-semibold">Failure drill terminal</p>
+            <span class="badge badge-sm">step <span data-counter class="ml-1">0</span>/4</span>
+          </div>
+
+          <div
+            class="mt-5 rounded-box border border-base-content/10 bg-neutral p-4 text-neutral-content"
+          >
+            <pre data-log class="max-h-44 overflow-y-auto font-mono text-xs leading-relaxed">
+$ clusterctl status
+rpi-01 online
+rpi-02 online
+rpi-03 online
+rpi-04 online
+rpi-05 online
+all systems nominal</pre>
+          </div>
+
+          <ul class="mt-5 space-y-3">
+            {{ range seq 5 }}
+            <li
+              data-node
+              class="flex items-center justify-between rounded-box border border-base-content/10 bg-base-100 px-4 py-3 transition-colors duration-300"
+            >
+              <div>
+                <p class="font-mono text-sm">{{ printf "rpi-%02d" . }}</p>
+                <p data-state class="text-xs text-base-content/60">Running</p>
+              </div>
+              <span data-dot class="size-2.5 rounded-full bg-success"></span>
+            </li>
+            {{ end }}
+          </ul>
+
+          <div class="mt-5 grid grid-cols-4 gap-2">
+            <span data-bar class="h-1 rounded-full bg-base-300"></span>
+            <span data-bar class="h-1 rounded-full bg-base-300"></span>
+            <span data-bar class="h-1 rounded-full bg-base-300"></span>
+            <span data-bar class="h-1 rounded-full bg-base-300"></span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p data-message class="text-lg font-semibold">All nodes healthy.</p>
+            <button type="button" data-break class="btn btn-error">Break a node</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiments" class="py-20 sm:py-24">
+    <div class="mx-auto w-full max-w-6xl px-6 sm:px-8">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 class="max-w-[12ch] text-3xl leading-tight font-black tracking-tight sm:text-5xl">
+            From failover drills to full distributed projects.
+          </h2>
+        </div>
+        <div class="lg:col-span-7">
+          <p class="max-w-2xl text-lg leading-relaxed text-base-content/75">
+            The cluster is used like a lab bench: quick experiments first, then bigger project work.
+            Students can observe systems instead of guessing how they behave.
+          </p>
+        </div>
+
+        <article class="card card-border bg-base-100 lg:col-span-7">
+          <div class="card-body gap-4 sm:p-8">
+            <h3 class="card-title text-2xl">Failover under your fingertips</h3>
+            <p class="text-base leading-relaxed text-base-content/75">
+              Turn one node off and monitor how services react, elect leaders, and restore quorum.
+            </p>
+            <div class="card-actions">
+              <span class="badge badge-sm badge-soft">fault tolerance</span>
+              <span class="badge badge-sm badge-soft">failure injection</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-border bg-base-100 lg:col-span-5">
+          <div class="card-body gap-4 sm:p-8">
+            <h3 class="card-title text-2xl">Scaling across nodes</h3>
+            <p class="text-base leading-relaxed text-base-content/75">
+              Run containers across several Pi nodes and see where scheduling and networking get
+              interesting.
+            </p>
+            <div class="card-actions">
+              <span class="badge badge-sm">containers</span>
+              <span class="badge badge-sm">orchestration practice</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-border bg-base-100 lg:col-span-4">
+          <div class="card-body gap-4 sm:p-8">
+            <h3 class="card-title text-xl">Prometheus + Grafana</h3>
+            <p class="text-base leading-relaxed text-base-content/75">
+              Observe node health, load, and trends while experiments run.
+            </p>
+          </div>
+        </article>
+
+        <article class="card card-border bg-base-100 lg:col-span-8">
+          <div class="card-body gap-4 sm:p-8">
+            <h3 class="card-title text-xl">Network exploration in plain sight</h3>
+            <p class="text-base leading-relaxed text-base-content/75">
+              Fixed addresses plus one switch make traffic paths and service dependencies easy to
+              trace.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="use" class="bg-base-200/65 py-20 sm:py-24">
+    <div class="mx-auto w-full max-w-6xl px-6 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <p
+            class="font-mono text-7xl leading-none font-black tracking-tight text-success sm:text-8xl"
+          >
+            every<br />term
+          </p>
+          <p class="mt-4 max-w-xs text-base text-base-content/75">
+            Students use OpenPiCluster each semester, including courses like Advanced Software
+            Engineering.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <div class="collapse collapse-arrow border border-base-content/10 bg-base-100">
+            <input type="checkbox" checked aria-label="Toggle Teaching labs details" />
+            <div class="collapse-title font-semibold">Teaching labs</div>
+            <div class="collapse-content text-sm text-base-content/75">
+              A repeatable environment for distributed-systems practice with tangible hardware
+              feedback.
+            </div>
+          </div>
+          <div class="collapse collapse-arrow border border-base-content/10 bg-base-100">
+            <input type="checkbox" aria-label="Toggle Projects and theses details" />
+            <div class="collapse-title font-semibold">Projects and theses</div>
+            <div class="collapse-content text-sm text-base-content/75">
+              A practical testbed for ideas that need multi-node behavior and realistic failure
+              modes.
+            </div>
+          </div>
+          <div class="collapse collapse-arrow border border-base-content/10 bg-base-100">
+            <input type="checkbox" aria-label="Toggle Small teams on a budget details" />
+            <div class="collapse-title font-semibold">Small teams on a budget</div>
+            <div class="collapse-content text-sm text-base-content/75">
+              A cheap, low-risk way to prototype distributed setups before moving to larger
+              infrastructure.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="mx-auto w-full max-w-6xl px-6 sm:px-8">
+      <div class="rounded-box border border-base-content/10 bg-base-100 p-7 sm:p-10">
+        <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h2 class="max-w-[15ch] text-3xl leading-tight font-black tracking-tight sm:text-4xl">
+              Curious what your class or team could run on it?
+            </h2>
+            <p class="mt-3 max-w-2xl text-base leading-relaxed text-base-content/75">
+              Explore the setup, clone the repo, or get in touch to discuss course integration.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="https://github.com/openpicluster"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-success"
+              >GitHub</a
+            >
+            <a href="mailto:mail@openpicluster.io" class="btn btn-ghost">mail@openpicluster.io</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const demo = document.getElementById("drill-demo");
+      if (!demo) return;
+
+      const nodes = [...demo.querySelectorAll("[data-node]")];
+      const bars = [...demo.querySelectorAll("[data-bar]")];
+      const counter = demo.querySelector("[data-counter]");
+      const log = demo.querySelector("[data-log]");
+      const message = demo.querySelector("[data-message]");
+      const button = demo.querySelector("[data-break]");
+
+      const lines = {
+        base: "$ clusterctl status\nrpi-01 online\nrpi-02 online\nrpi-03 online\nrpi-04 online\nrpi-05 online\nall systems nominal",
+        down: "$ clusterctl node poweroff --target=%s\nwarning: node unreachable\nquorum recalculating",
+        flash: "$ imager --device=%s --image=raspios-lite\nwrite complete\nverifying image",
+        init: "$ cloud-init status --wait\nusers configured\npackages installed\nnetwork set",
+        ok: "$ clusterctl join --target=%s\nnode accepted\nservices healthy",
+      };
+
+      const setStep = (n) => {
+        counter.textContent = String(n);
+        bars.forEach((bar, i) => {
+          bar.classList.toggle("bg-success", i < n);
+          bar.classList.toggle("bg-base-300", i >= n);
+        });
+      };
+
+      const setNodeState = (node, state) => {
+        const dot = node.querySelector("[data-dot]");
+        const label = node.querySelector("[data-state]");
+        node.classList.remove(
+          "bg-error/5",
+          "border-error/30",
+          "bg-warning/10",
+          "border-warning/30",
+        );
+        dot.classList.remove("bg-success", "bg-error", "bg-warning");
+
+        if (state === "down") {
+          dot.classList.add("bg-error");
+          node.classList.add("bg-error/5", "border-error/30");
+          label.textContent = "Offline";
+          return;
+        }
+
+        if (state === "busy") {
+          dot.classList.add("bg-warning");
+          node.classList.add("bg-warning/10", "border-warning/30");
+          label.textContent = "Recovering";
+          return;
+        }
+
+        dot.classList.add("bg-success");
+        label.textContent = "Running";
+      };
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        const target = nodes[Math.floor(Math.random() * nodes.length)];
+        const name = target.querySelector(".font-mono").textContent;
+
+        setStep(1);
+        setNodeState(target, "down");
+        log.textContent = lines.down.replace("%s", name);
+        message.textContent = `${name} disconnected.`;
+        await wait(1400);
+
+        setStep(2);
+        setNodeState(target, "busy");
+        log.textContent = lines.flash.replace("%s", name);
+        message.textContent = "Reflashing Raspberry Pi OS Lite...";
+        await wait(1700);
+
+        setStep(3);
+        log.textContent = lines.init;
+        message.textContent = "cloud-init rebuilding node config...";
+        await wait(1700);
+
+        setStep(4);
+        setNodeState(target, "ok");
+        log.textContent = lines.ok.replace("%s", name);
+        message.textContent = `${name} is back in cluster.`;
+        await wait(2100);
+
+        setStep(0);
+        log.textContent = lines.base;
+        message.textContent = "All nodes healthy.";
+        button.textContent = "Break another node";
+        button.disabled = false;
+      });
+    })();
+  </script>
 </main>

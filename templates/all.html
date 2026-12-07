@@ -9,16 +9,185 @@
   </head>
 
   <body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased">
-    <header class="border-b border-base-300/70 px-6 py-5 sm:px-8">
-      <a href="/" class="font-mono text-sm font-semibold tracking-tight">openpicluster</a>
-    </header>
+    {{ $current := . }}
+
+    <nav class="fixed inset-x-0 top-4 z-50 px-4">
+      <div
+        class="mx-auto flex w-full max-w-6xl items-center justify-between rounded-box border border-base-content/10 bg-base-100/70 px-2 py-2 text-base-content shadow-xl backdrop-blur-lg"
+      >
+        <a
+          href="/"
+          aria-label="OpenPiCluster home"
+          class="btn btn-ghost h-11 gap-2 px-3 text-left hover:bg-base-200"
+        >
+          <svg
+            viewBox="0 0 100 100"
+            class="size-8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="41"
+              y="41"
+              width="18"
+              height="18"
+              rx="3"
+              class="fill-success stroke-success-content/20"
+              stroke-width="2"
+            />
+            <circle cx="50" cy="16" r="8" class="fill-success/70 stroke-success" stroke-width="3" />
+            <circle cx="84" cy="34" r="8" class="fill-success/70 stroke-success" stroke-width="3" />
+            <circle cx="16" cy="34" r="8" class="fill-success/70 stroke-success" stroke-width="3" />
+            <circle cx="72" cy="82" r="8" class="fill-success/70 stroke-success" stroke-width="3" />
+            <circle cx="28" cy="82" r="8" class="fill-success/70 stroke-success" stroke-width="3" />
+            <path
+              d="M50 24V41M76 37 58 45M24 37l18 8M68 76 56 58M32 76l12-18"
+              class="stroke-success"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="leading-none">
+            <span class="block text-xs tracking-[0.18em] text-base-content/55 uppercase">open</span>
+            <span class="block text-sm font-semibold tracking-tight">picluster</span>
+          </span>
+        </a>
+
+        <ul class="hidden items-center gap-1 lg:flex">
+          <li><a href="#rig" class="btn btn-ghost btn-sm">The Rig</a></li>
+          <li>
+            <a href="#drill" class="btn btn-ghost btn-sm">Failure Drill</a>
+          </li>
+          <li>
+            <a href="#experiments" class="btn btn-ghost btn-sm">Lab Work</a>
+          </li>
+          <li><a href="#use" class="btn btn-ghost btn-sm">Who Uses It</a></li>
+          {{ range where site.RegularPages "Title" "not in" (slice "Home" "Version2") }}
+          <li>
+            <a
+              href="{{ .RelPermalink }}"
+              class="btn btn-ghost btn-sm {{ if eq .RelPermalink $current.RelPermalink }}bg-base-200{{ end }}"
+              >{{ .Title }}</a
+            >
+          </li>
+          {{ end }}
+        </ul>
+
+        <div class="hidden items-center gap-2 sm:flex">
+          <a href="/version2/" class="btn btn-outline btn-sm">Version 2</a>
+          <a
+            href="https://github.com/openpicluster"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost btn-sm"
+            >GitHub</a
+          >
+          <a href="mailto:mail@openpicluster.io" class="btn btn-sm btn-success">Contact</a>
+        </div>
+
+        <button
+          id="mobile-nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Open menu"
+          class="btn btn-square btn-ghost h-10 w-10 lg:hidden"
+        >
+          <svg
+            class="size-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+      <div
+        id="mobile-nav-panel"
+        class="mx-auto mt-2 hidden w-full max-w-6xl rounded-box border border-base-content/10 bg-base-100/95 p-2 shadow-lg backdrop-blur lg:hidden"
+      >
+        <div class="grid gap-1">
+          <a href="#rig" class="btn btn-ghost justify-start">The Rig</a>
+          <a href="#drill" class="btn btn-ghost justify-start">Failure Drill</a>
+          <a href="#experiments" class="btn btn-ghost justify-start">Lab Work</a>
+          <a href="#use" class="btn btn-ghost justify-start">Who Uses It</a>
+          {{ range where site.RegularPages "Title" "not in" (slice "Home" "Version2") }}
+          <a href="{{ .RelPermalink }}" class="btn btn-ghost justify-start">{{ .Title }}</a>
+          {{ end }}
+          <a href="/version2/" class="btn btn-outline justify-start">Version 2</a>
+          <a
+            href="https://github.com/openpicluster"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost justify-start"
+            >GitHub</a
+          >
+          <a href="mailto:mail@openpicluster.io" class="btn btn-success justify-start">Contact</a>
+        </div>
+      </div>
+    </nav>
 
     {{ partial (printf "pages/%s.html" $name) . }}
 
-    <footer
-      class="border-t border-base-300/70 px-6 py-5 text-center font-mono text-xs text-base-content/45"
-    >
-      &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Title }}
+    <footer class="mt-16 border-t border-base-300/70 bg-base-200">
+      <div class="mx-auto w-full max-w-6xl px-6 py-10 sm:px-8">
+        <div class="footer footer-vertical sm:footer-horizontal gap-10">
+          <aside class="max-w-sm">
+            <a href="/" class="btn btn-ghost h-auto justify-start px-0 hover:bg-transparent">
+              <span class="text-lg font-semibold tracking-tight">OpenPiCluster</span>
+            </a>
+            <p class="text-sm leading-relaxed text-base-content/70">
+              A compact, real 5-node Raspberry Pi cluster for distributed systems experiments in
+              class and beyond.
+            </p>
+          </aside>
+          <nav>
+            <h6 class="footer-title">Reach out</h6>
+            <a href="mailto:mail@openpicluster.io" class="link link-hover">mail@openpicluster.io</a>
+            <a
+              href="https://github.com/openpicluster"
+              target="_blank"
+              rel="noopener"
+              class="link link-hover"
+              >github.com/openpicluster</a
+            >
+          </nav>
+          <nav>
+            <h6 class="footer-title">Jump to</h6>
+            <a href="#drill" class="link link-hover">Failure Drill</a>
+            <a href="#experiments" class="link link-hover">Lab Work</a>
+            <a href="#use" class="link link-hover">Who Uses It</a>
+          </nav>
+        </div>
+        <p class="mt-8 text-xs text-base-content/55">
+          &copy; 2026{{ if gt now.Year 2026 }}-{{ now.Year }}{{ end }} {{ site.Title }}
+        </p>
+      </div>
     </footer>
+
+    <script>
+      (() => {
+        const toggle = document.getElementById("mobile-nav-toggle");
+        const panel = document.getElementById("mobile-nav-panel");
+        if (!toggle || !panel) return;
+
+        toggle.addEventListener("click", () => {
+          const isOpen = !panel.classList.contains("hidden");
+          panel.classList.toggle("hidden", isOpen);
+          toggle.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        panel.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            panel.classList.add("hidden");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
