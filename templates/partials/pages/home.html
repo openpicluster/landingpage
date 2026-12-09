@@ -128,6 +128,35 @@
   </div>
 </section>
 
+<section id="pricing" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
+  {{ with hugo.Data.pricing }}
+  <div class="mx-auto max-w-5xl">
+    <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">{{ .title }}</h2>
+
+    {{ if eq .status "work_in_progress" }} {{ with .notice }}
+    <div class="mt-10 rounded-box border border-dashed border-base-300 p-8 text-center sm:p-12">
+      <span class="inline-flex items-center gap-2 font-mono text-sm text-base-content/40">
+        <span class="inline-grid *:[grid-area:1/1]">
+          <span class="status status-warning animate-ping"></span>
+          <span class="status status-warning"></span>
+        </span>
+        {{ .badge }}
+      </span>
+      <h3 class="mt-6 font-mono text-xl font-semibold tracking-tight sm:text-2xl">
+        {{ .heading }}
+      </h3>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-base-content/65">
+        {{ .text }}
+      </p>
+      {{ with .cta }}
+      <a href="{{ .href }}" class="btn btn-outline mt-8 font-mono">{{ .label }}</a>
+      {{ end }}
+    </div>
+    {{ end }} {{ end }}
+  </div>
+  {{ end }}
+</section>
+
 <section id="team" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
   <div class="mx-auto max-w-5xl">
     <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">Team</h2>
