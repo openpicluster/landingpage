@@ -1,6 +1,0 @@
-title = "Pricing"
-
-[notice]
-heading = "Pricing coming soon"
-text = "We're currently putting our packages together. If you're already interested, feel free to get in touch."
-cta = { label = "Get in touch", href = "mailto:mail@openpicluster.io" }

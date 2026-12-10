@@ -128,12 +128,70 @@
   </div>
 </section>
 
-<section id="pricing" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
-  {{ with hugo.Data.pricing }}
+<section id="what-we-offer" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
+  {{ with hugo.Data.offer }}
   <div class="mx-auto max-w-5xl">
     <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">{{ .title }}</h2>
 
-    {{ with .notice }}
+    {{ with .packages }}
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {{ range . }}
+      <article
+        class="card relative border border-base-300 bg-base-100 transition-colors hover:border-base-content/30 {{ if ne .status `available` }}opacity-70{{ end }}"
+      >
+        {{ if eq .status "available" }}
+        <span class="badge badge-success badge-outline badge-sm absolute top-4 right-4 font-mono"
+          >Available</span
+        >
+        {{ else }}
+        <span class="badge badge-ghost badge-sm absolute top-4 right-4 font-mono">Coming soon</span>
+        {{ end }}
+
+        <div class="card-body gap-4 p-8">
+          <div class="flex flex-col items-start gap-2 pr-24">
+            <h3 class="font-mono text-lg font-semibold tracking-tight">{{ .name }}</h3>
+            {{ with .badge }}
+            <span class="badge badge-outline badge-sm font-mono">{{ . }}</span>
+            {{ end }}
+          </div>
+
+          <p class="grow-0 text-sm leading-relaxed text-base-content/65">{{ .text }}</p>
+
+          {{ with .features }}
+          <ul class="mt-2 space-y-2 text-sm">
+            {{ range . }}
+            <li class="flex gap-3">
+              <span class="font-mono text-base-content/40" aria-hidden="true">→</span>
+              <span>{{ . }}</span>
+            </li>
+            {{ end }}
+          </ul>
+          {{ end }} {{ with .more }}
+          <div class="mt-auto border-t border-dashed border-base-300 pt-4">
+            {{ if eq .href "#" }}
+            <a
+              href="#"
+              class="link link-hover font-mono text-sm text-base-content/65"
+              onclick="
+                alert('Not implemented yet');
+                return false;
+              "
+              >{{ .label }} →</a
+            >
+            {{ else if .href }}
+            <a href="{{ .href }}" class="link link-hover font-mono text-sm text-base-content/65"
+              >{{ .label }} →</a
+            >
+            {{ else }}
+            <span class="font-mono text-sm text-base-content/40">{{ .label }} →</span>
+            {{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    {{ end }} {{ with .notice }}
     <div
       class="mt-10 grid items-center gap-8 rounded-box border border-dashed border-base-300 p-8 sm:p-12 md:grid-cols-2 md:gap-12"
     >
