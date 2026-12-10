@@ -1,0 +1,78 @@
+title = "What we offer"
+
+[[packages]]
+name = "Open Pi Cluster"
+status = "available"
+badge = "Ready to use"
+text = "The complete five-node cluster, ready to use right out of the box."
+features = [
+  "Five Raspberry Pi 5 nodes with NVMe SSDs",
+  "PoE+ switch and cables included",
+  "Preflashed and labeled nodes",
+  "Protective transport case to take it anywhere",
+  "Assembled and checked by us before shipping",
+]
+more = { label = "Learn more", href = "#" }
+
+[[packages]]
+name = "Custom Cluster"
+text = "Built around your requirements, whether for teaching or for your company, so you can get started right away."
+status = "comming soon"
+features = [
+  "Choose the number of nodes, RAM, SSDs, cables, and switch",
+  "Your operating system and software preinstalled",
+  "All dependencies tested for your use case",
+  "Same case and quality checks as the Open Pi Cluster",
+]
+more = { label = "Learn more", href = "#" }
+
+[[packages]]
+name = "Benchmarking"
+text = "Which database, message broker, or consensus system fits your use case? We test it on real hardware and show you the numbers."
+status = "comming soon"
+features = [
+  "Side-by-side comparison of distributed systems",
+  "Failover, network partition, and recovery tests",
+  "Report with latency, throughput, and recovery times",
+  "Clear recommendation backed by data",
+]
+more = { label = "Learn more", href = "#" }
+
+[[packages]]
+name = "Course Planning"
+text = "We design hands-on projects and exercises for your course, tailored to your students and the cluster."
+features = [
+  "Projects and exercises on distributed systems",
+  "Tailored to your course level and goals",
+  "Step-by-step instructions for students",
+  "Sample solutions for instructors",
+]
+more = { label = "Learn more", href = "#" }
+
+[[packages]]
+name = "Workshops"
+text = "Hands-on training on distributed systems, held by us on a real cluster."
+status = "comming soon"
+features = [
+  "For students, instructors, or engineering teams",
+  "Live experiments with failures and network partitions",
+  "On-site at your location or at our lab",
+]
+more = { label = "Learn more", href = "#" }
+
+[[packages]]
+name = "Support"
+text = "Something broke or isn't working as expected? We're here to help."
+features = [
+  "Contact us anytime by email",
+  "Response within 24 hours",
+  "Remote troubleshooting or an on-site appointment",
+  "Help with repairs and replacement parts",
+  "Setup help for company and university networks",
+]
+more = { label = "Learn more", href = "#" }
+
+[notice]
+heading = "Not sure which package fits?"
+text = "Get in touch and we'll find the right setup for you."
+cta = { label = "Get in touch", href = "mailto:mail@openpicluster.io" }
