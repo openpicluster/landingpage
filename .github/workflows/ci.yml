@@ -51,7 +51,7 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Build site
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        run: hugo --minify
 
       - uses: actions/upload-pages-artifact@v5
         with:
