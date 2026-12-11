@@ -2,7 +2,7 @@ title = "What we offer"
 
 [[packages]]
 name = "Open Pi Cluster"
-status = "available"
+status = "dev"
 badge = "Ready to use"
 text = "The complete five-node cluster, ready to use right out of the box."
 features = [
@@ -17,7 +17,7 @@ more = { label = "Learn more", href = "#" }
 [[packages]]
 name = "Custom Cluster"
 text = "Built around your requirements, whether for teaching or for your company, so you can get started right away."
-status = "comming soon"
+status = "#available"
 features = [
   "Choose the number of nodes, RAM, SSDs, cables, and switch",
   "Your operating system and software preinstalled",
@@ -41,6 +41,7 @@ more = { label = "Learn more", href = "#" }
 [[packages]]
 name = "Course Planning"
 text = "We design hands-on projects and exercises for your course, tailored to your students and the cluster."
+status = "#available"
 features = [
   "Projects and exercises on distributed systems",
   "Tailored to your course level and goals",
@@ -52,7 +53,7 @@ more = { label = "Learn more", href = "#" }
 [[packages]]
 name = "Workshops"
 text = "Hands-on training on distributed systems, held by us on a real cluster."
-status = "comming soon"
+status = "#available"
 features = [
   "For students, instructors, or engineering teams",
   "Live experiments with failures and network partitions",
@@ -63,6 +64,7 @@ more = { label = "Learn more", href = "#" }
 [[packages]]
 name = "Support"
 text = "Something broke or isn't working as expected? We're here to help."
+status = "#available"
 features = [
   "Contact us anytime by email",
   "Response within 24 hours",
