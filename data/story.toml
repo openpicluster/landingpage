@@ -11,7 +11,7 @@ text = "Slides and simulators only get you so far. Real servers are expensive, s
 [[chapters]]
 label = "03"
 title = "Experiments that take minutes, not weeks."
-text = "Switch off a node and watch the system recover. Spread an application across nodes and find the real bottleneck. Watch load, health and temperature of every node live. Follow how nodes talk to each other through a real switch."
+text = "Switch off a node and watch the system recover. Spread an application across nodes and find the real bottleneck. Watch load, health and temperature of every node live. Follow how nodes talk to each other through a real switch, and try plenty of other experiments."
 
 [[chapters]]
 label = "04"
