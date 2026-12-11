@@ -1,23 +1,12 @@
-<section
-  id="team"
-  class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8"
->
+<section id="team" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
   <div class="mx-auto max-w-5xl">
-    <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">
-      Team
-    </h2>
+    <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">Team</h2>
     <ul class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
       {{ range hugo.Data.team.members }}
-      <li
-        class="flex items-center gap-4 rounded-box border border-base-300/70 p-6"
-      >
+      <li class="flex items-center gap-4 rounded-box border border-base-300/70 p-6">
         <div class="avatar">
           <div class="w-14 rounded-full">
-            <img
-              src="{{ .github }}.png?size=112"
-              alt="{{ .name }}"
-              loading="lazy"
-            />
+            <img src="{{ .github }}.png?size=112" alt="{{ .name }}" loading="lazy" />
           </div>
         </div>
         <div class="min-w-0">

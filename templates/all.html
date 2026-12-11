@@ -4,23 +4,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      {{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }} · OpenPiCluster
-    </title>
+    <title>{{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }} · OpenPiCluster</title>
     <link href="/assets/styles.css" rel="stylesheet" />
   </head>
 
-  <body
-    class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased"
-  >
+  <body class="flex min-h-screen flex-col bg-base-100 text-base-content antialiased">
     <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
         class="flex items-center gap-5 rounded-full border border-base-300/70 bg-base-100/80 p-1.5 font-mono text-xs shadow-sm backdrop-blur"
       >
-        <a
-          href="/"
-          class="flex h-8 items-center rounded-full px-4 font-semibold tracking-tight"
-        >
+        <a href="/" class="flex h-8 items-center rounded-full px-4 font-semibold tracking-tight">
           openpicluster
         </a>
 
@@ -54,14 +47,9 @@
     <footer
       class="border-t border-base-300/70 px-6 py-5 text-center font-mono text-xs text-base-content/45"
     >
-      &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ lower
-      site.Title }}.io
+      &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ lower site.Title }}.io
       <span class="mx-2">·</span>
-      <a
-        href="#"
-        target="_blank"
-        rel="noopener"
-        class="transition-colors hover:text-base-content"
+      <a href="#" target="_blank" rel="noopener" class="transition-colors hover:text-base-content"
         >impressum</a
       >
     </footer>
