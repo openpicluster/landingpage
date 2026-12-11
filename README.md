@@ -1,6 +1,6 @@
 # landingpage
 
-![OpenPi Cluster](assets/img/openpicluster.svg)
+![OpenPi Cluster](logo.svg)
 
 The cluster setup and documentation live in the main repository: [openpicluster/pi-cluster](https://github.com/openpicluster/pi-cluster).
 
