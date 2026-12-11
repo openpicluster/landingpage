@@ -1,0 +1,63 @@
+title = "Real-world scenarios"
+intro = "Banks, payment networks and online shops all run on distributed systems. With five nodes on your desk, you can rebuild the core ideas behind them and watch what happens when things break."
+
+[[items]]
+name = "Failover & replication"
+tag = "Availability"
+realWorld = "Online banking that stays up 24/7"
+text = "Replicate a service across nodes, then pull the plug on one. See how the cluster keeps serving requests without losing data."
+concepts = [
+  "Leader / follower replication",
+  "Health checks & automatic failover",
+  "RPO and RTO in practice",
+]
+
+[[items]]
+name = "Distributed transactions"
+tag = "Consistency"
+realWorld = "Bank transfers between accounts"
+text = "Move money between two accounts that live on different nodes — exactly once, even if a node crashes halfway through."
+concepts = [
+  "Two-phase commit vs. saga pattern",
+  "Idempotency & retries",
+  "Preventing double spending",
+]
+
+[[items]]
+name = "Consensus"
+tag = "Coordination"
+realWorld = "Shared ledgers in payment networks"
+text = "Let five nodes agree on a single truth. Partition the network and observe which side keeps accepting writes."
+concepts = ["Raft leader election", "Quorums & split brain", "CAP theorem, hands-on"]
+
+[[items]]
+name = "Thin clients & a central backend"
+tag = "Architecture"
+realWorld = "ATMs talking to a central bank system"
+text = "Turn one node into a simple terminal and let the others make every decision. Only “approved” or “declined” travels back."
+concepts = [
+  "Request / response over the network",
+  "Central authorization service",
+  "Timeouts & compensating actions",
+]
+
+[[items]]
+name = "Scaling under load"
+tag = "Scalability"
+realWorld = "Payday traffic peaks at banks"
+text = "Stress-test a service, then scale it out across more nodes and watch how throughput and latency change."
+concepts = ["Horizontal scaling & load balancing", "Bottlenecks & backpressure", "Load testing"]
+
+[[items]]
+name = "Zero-trust networking"
+tag = "Security"
+realWorld = "Internal services inside a bank"
+text = "Trust no node by default. Every service proves who it is before it may talk to another one."
+concepts = ["mTLS between services", "Network segmentation", "Secret management"]
+
+[cta]
+text = "Every scenario runs on the same five-node setup — no cloud account, no costs per hour. Reset the cluster and try again."
+
+[cta.link]
+label = "View on GitHub"
+href = "https://github.com/openpicluster/pi-cluster"

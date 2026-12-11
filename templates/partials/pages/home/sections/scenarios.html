@@ -1,0 +1,55 @@
+<section id="scenarios" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
+  {{ with . }}
+  <div class="mx-auto max-w-5xl">
+    <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">{{ .title }}</h2>
+    {{ with .intro }}
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-base-content/65">{{ . }}</p>
+    {{ end }} {{ with .items }}
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {{ range . }}
+      <article
+        class="card relative border border-base-300 bg-base-100 transition-colors hover:border-base-content/30"
+      >
+        {{ with .tag }}
+        <span class="badge badge-ghost badge-sm absolute top-4 right-4 font-mono">{{ . }}</span>
+        {{ end }}
+
+        <div class="card-body gap-4 p-8">
+          <div class="flex flex-col items-start gap-2 pr-24">
+            <h3 class="font-mono text-lg font-semibold tracking-tight">{{ .name }}</h3>
+          </div>
+
+          <p class="grow-0 text-sm leading-relaxed text-base-content/65">{{ .text }}</p>
+
+          {{ with .concepts }}
+          <ul class="mt-2 space-y-2 text-sm">
+            {{ range . }}
+            <li class="flex gap-3">
+              <span class="font-mono text-base-content/40" aria-hidden="true">→</span>
+              <span>{{ . }}</span>
+            </li>
+            {{ end }}
+          </ul>
+          {{ end }} {{ with .realWorld }}
+          <div class="mt-auto border-t border-dashed border-base-300 pt-4">
+            <span class="font-mono text-xs text-base-content/40">In the real world</span>
+            <p class="mt-1 text-sm text-base-content/80">{{ . }}</p>
+          </div>
+          {{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    {{ end }} {{ with .cta }}
+    <div
+      class="mt-10 flex flex-col items-start gap-4 rounded-box border border-dashed border-base-300 p-8 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="max-w-xl text-sm leading-relaxed text-base-content/65">{{ .text }}</p>
+      {{ with .link }}
+      <a href="{{ .href }}" class="btn btn-outline shrink-0 font-mono">{{ .label }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
