@@ -29,7 +29,7 @@ more = { label = "Learn more", href = "#" }
 [[packages]]
 name = "Benchmarking"
 text = "Which database, message broker, or consensus system fits your use case? We test it on real hardware and show you the numbers."
-status = "comming soon"
+status = "#available"
 features = [
   "Side-by-side comparison of distributed systems",
   "Failover, network partition, and recovery tests",

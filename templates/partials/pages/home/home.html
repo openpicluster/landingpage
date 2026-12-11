@@ -1,0 +1,121 @@
+<main
+  class="relative isolate flex min-h-dvh flex-1 items-center overflow-hidden px-6 py-20 sm:px-8"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,currentColor_1px,transparent_1px)] bg-[size:24px_24px] text-base-300 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+  ></div>
+
+  {{ (resources.Get "img/hero-circuit.svg").Content | safeHTML }}
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-1/2 -z-10 aspect-[250/175] w-[min(calc(min(clamp(5.5rem,14vw,9rem),calc((50svh_-_12rem)*1.5))*1.74),calc((clamp(5rem,18vw,14rem)_-_0.5rem)*2.2),calc((50svh_-_11rem)*1.2))] -translate-x-1/2 text-base-content opacity-25 [@media(max-height:499px)]:hidden"
+  >
+    <svg viewBox="0 0 250 175" class="block h-auto w-full">
+      <use href="#hero-trace-arrow" />
+    </svg>
+  </div>
+
+  <div
+    class="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 text-base-content opacity-25 [@media(max-height:499px)]:hidden"
+    >
+      <div
+        class="absolute bottom-[calc(100%_+_2rem)] right-[calc(50%_+_clamp(5rem,18vw,14rem))] w-[min(clamp(5.5rem,14vw,9rem),calc((50svh_-_12rem)*1.5))]"
+      >
+        <div
+          class="absolute top-[47%] left-[95%] w-[clamp(3.25rem,8vw,5.5rem)] -translate-y-[8.6%]"
+        >
+          <svg viewBox="0 0 90 70" class="block h-auto w-full">
+            <use href="#hero-trace-in" />
+          </svg>
+        </div>
+        <svg viewBox="0 0 200 130" class="block h-auto w-full">
+          <use href="#hero-node-01" />
+        </svg>
+      </div>
+      <div
+        class="absolute bottom-[calc(100%_+_2rem)] left-[calc(50%_+_clamp(5rem,18vw,14rem))] w-[min(clamp(5.5rem,14vw,9rem),calc((50svh_-_12rem)*1.5))]"
+      >
+        <div
+          class="absolute top-[47%] right-[95%] w-[clamp(3.25rem,8vw,5.5rem)] -translate-y-[8.6%] -scale-x-100"
+        >
+          <svg viewBox="0 0 90 70" class="block h-auto w-full">
+            <use href="#hero-trace-in" />
+          </svg>
+        </div>
+        <svg viewBox="0 0 200 130" class="block h-auto w-full">
+          <use href="#hero-node-02" />
+        </svg>
+      </div>
+      <div
+        class="absolute top-[calc(100%_+_2rem)] right-[calc(50%_+_clamp(5rem,18vw,14rem))] w-[min(clamp(5.5rem,14vw,9rem),calc((50svh_-_12rem)*1.5))]"
+      >
+        <div
+          class="absolute top-[47%] left-[95%] w-[clamp(3.25rem,8vw,5.5rem)] -translate-y-[91.4%] -scale-y-100"
+        >
+          <svg viewBox="0 0 90 70" class="block h-auto w-full">
+            <use href="#hero-trace-in" />
+          </svg>
+        </div>
+        <svg viewBox="0 0 200 130" class="block h-auto w-full">
+          <use href="#hero-node-03" />
+        </svg>
+      </div>
+      <div
+        class="absolute top-[calc(100%_+_2rem)] left-[calc(50%_+_clamp(5rem,18vw,14rem))] w-[min(clamp(5.5rem,14vw,9rem),calc((50svh_-_12rem)*1.5))]"
+      >
+        <div
+          class="absolute top-[47%] right-[95%] w-[clamp(3.25rem,8vw,5.5rem)] -translate-y-[91.4%] -scale-x-100 -scale-y-100"
+        >
+          <svg viewBox="0 0 90 70" class="block h-auto w-full">
+            <use href="#hero-trace-in" />
+          </svg>
+        </div>
+        <svg viewBox="0 0 200 130" class="block h-auto w-full">
+          <use href="#hero-node-04" />
+        </svg>
+      </div>
+    </div>
+
+    <h1
+      class="font-mono text-3xl font-semibold tracking-tighter min-[360px]:text-4xl sm:text-6xl md:text-7xl"
+    >
+      <span class="text-base-content/40">Open </span
+      ><span class="text-base-content">Pi </span
+      ><span class="text-base-content/40">Cluster</span>
+    </h1>
+
+    <p
+      class="mt-6 max-w-2xl text-base leading-relaxed text-base-content/65 sm:text-lg"
+    >
+      Small nodes, big ideas. The landing page for your Raspberry Pi cluster.
+    </p>
+  </div>
+  <a
+    href="#story"
+    aria-label="Scroll down"
+    class="absolute bottom-16 left-1/2 -translate-x-1/2 text-base-content/40 transition-colors hover:text-base-content"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-6 animate-bounce"
+    >
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  </a>
+</main>
+
+{{ partial "pages/home/sections/about.html" . }} {{ partial
+"pages/home/sections/offer.html" . }} {{ partial "pages/home/sections/team.html"
+. }}
