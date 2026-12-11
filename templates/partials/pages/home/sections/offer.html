@@ -5,11 +5,12 @@
 
     {{ with .packages }}
     <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {{ range . }}
+      {{ range . }} {{ $available := eq .status "available" }} {{ $href := "" }}{{ with .more }}{{
+      $href = .href }}{{ end }} {{ $clickable := and $available $href }}
       <article
-        class="card relative border border-base-300 bg-base-100 transition-colors hover:border-base-content/30 {{ if and (ne .status `available`) (ne .status `dev`) }}opacity-70{{ end }}"
+        class="card relative border border-base-300 bg-base-100 transition-colors hover:border-base-content/30 {{ if not $clickable }}opacity-60{{ end }}"
       >
-        {{ if eq .status "available" }}
+        {{ if $available }}
         <span class="badge badge-success badge-outline badge-sm absolute top-4 right-4 font-mono"
           >Available</span
         >
@@ -42,22 +43,18 @@
           </ul>
           {{ end }} {{ with .more }}
           <div class="mt-auto border-t border-dashed border-base-300 pt-4">
-            {{ if eq .href "#" }}
+            {{ if $clickable }}
             <a
-              href="#"
-              class="link link-hover font-mono text-sm text-base-content/65"
-              onclick="
-                alert('Not implemented yet');
-                return false;
-              "
-              >{{ .label }} →</a
-            >
-            {{ else if .href }}
-            <a href="{{ .href }}" class="link link-hover font-mono text-sm text-base-content/65"
+              href="{{ .href }}"
+              class="link link-hover font-mono text-sm font-medium text-base-content"
               >{{ .label }} →</a
             >
             {{ else }}
-            <span class="font-mono text-sm text-base-content/40">{{ .label }} →</span>
+            <span
+              class="cursor-not-allowed font-mono text-sm text-base-content/25 select-none"
+              aria-disabled="true"
+              >{{ .label }} →</span
+            >
             {{ end }}
           </div>
           {{ end }}
@@ -72,7 +69,7 @@
       {{ with resources.Get "img/openpicluster.svg" }}
       <img
         src="{{ .RelPermalink }}"
-        alt="OpenPi Cluster"
+        alt="Open Pi Cluster"
         class="mx-auto block h-auto w-full max-w-xs opacity-80 md:max-w-sm"
       />
       {{ end }}
