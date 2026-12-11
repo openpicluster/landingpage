@@ -92,7 +92,7 @@
     </p>
   </div>
   <a
-    href="#story"
+    href="#about"
     aria-label="Scroll down"
     class="absolute bottom-16 left-1/2 -translate-x-1/2 text-base-content/40 transition-colors hover:text-base-content"
   >
@@ -111,5 +111,6 @@
   </a>
 </main>
 
-{{ partial "pages/home/sections/about.html" . }} {{ partial "pages/home/sections/offer.html" . }} {{
-partial "pages/home/sections/team.html" . }}
+{{ partial "pages/home/sections/about.html" hugo.Data.home.about }} {{ partial
+"pages/home/sections/offer.html" hugo.Data.home.offer }} {{ partial "pages/home/sections/team.html"
+hugo.Data.home.team }}

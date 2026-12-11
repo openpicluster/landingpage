@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-5xl">
     <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">Team</h2>
     <ul class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-      {{ range hugo.Data.team.members }}
+      {{ range .members }}
       <li class="flex items-center gap-4 rounded-box border border-base-300/70 p-6">
         <div class="avatar">
           <div class="w-14 rounded-full">
