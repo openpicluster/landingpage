@@ -56,8 +56,8 @@ text = "Trust no node by default. Every service proves who it is before it may t
 concepts = ["mTLS between services", "Network segmentation", "Secret management"]
 
 [cta]
-text = "Every scenario runs on the same five-node setup — no cloud account, no costs per hour. Reset the cluster and try again."
+text = "These scenarios are just the start. Your five nodes can run all of them and anything else you can imagine."
 
 [cta.link]
-label = "View on GitHub"
-href = "https://github.com/openpicluster/pi-cluster"
+label = "Get your cluster"
+href = "#what-we-offer"
