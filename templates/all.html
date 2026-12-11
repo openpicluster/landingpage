@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }} · OpenPiCluster</title>
+    <title>{{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }} · Open Pi Cluster</title>
     <link href="/assets/styles.css" rel="stylesheet" />
   </head>
 
@@ -14,7 +14,7 @@
         class="flex items-center gap-5 rounded-full border border-base-300/70 bg-base-100/80 p-1.5 font-mono text-xs shadow-sm backdrop-blur"
       >
         <a href="/" class="flex h-8 items-center rounded-full px-4 font-semibold tracking-tight">
-          openpicluster
+          CLUSTER
         </a>
 
         <span class="h-4 w-px bg-base-300"></span>
@@ -37,7 +37,7 @@
           href="mailto:mail@openpicluster.io"
           class="flex h-8 items-center rounded-full border border-base-300/70 bg-base-200 px-4 text-base-content/80 transition-colors hover:bg-base-300"
         >
-          contact
+          CONTACT
         </a>
       </nav>
     </header>
@@ -47,10 +47,10 @@
     <footer
       class="border-t border-base-300/70 px-6 py-5 text-center font-mono text-xs text-base-content/45"
     >
-      &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ lower site.Title }}.io
+      &copy; 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} openpicluster.io
       <span class="mx-2">·</span>
-      <a href="#" target="_blank" rel="noopener" class="transition-colors hover:text-base-content"
-        >impressum</a
+      <span class="cursor-not-allowed text-base-content/25 select-none" aria-disabled="true"
+        >impressum</span
       >
     </footer>
   </body>
