@@ -137,11 +137,15 @@
     <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {{ range . }}
       <article
-        class="card relative border border-base-300 bg-base-100 transition-colors hover:border-base-content/30 {{ if ne .status `available` }}opacity-70{{ end }}"
+        class="card relative border border-base-300 bg-base-100 transition-colors hover:border-base-content/30 {{ if and (ne .status `available`) (ne .status `dev`) }}opacity-70{{ end }}"
       >
         {{ if eq .status "available" }}
         <span class="badge badge-success badge-outline badge-sm absolute top-4 right-4 font-mono"
           >Available</span
+        >
+        {{ else if eq .status "dev" }}
+        <span class="badge badge-warning badge-outline badge-sm absolute top-4 right-4 font-mono"
+          >In development</span
         >
         {{ else }}
         <span class="badge badge-ghost badge-sm absolute top-4 right-4 font-mono">Coming soon</span>
