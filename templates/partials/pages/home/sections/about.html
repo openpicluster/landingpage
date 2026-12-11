@@ -1,0 +1,16 @@
+<section id="story" class="scroll-mt-24 border-t border-base-300/70 px-6 py-24 sm:px-8">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="font-mono text-xl font-semibold tracking-tight sm:text-2xl">About</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {{ range hugo.Data.story.chapters }}
+      <article class="flex flex-col rounded-box border border-base-300/70 bg-base-100 p-8 sm:p-10">
+        <span class="font-mono text-sm text-base-content/40">{{ .label }}</span>
+        <h3 class="mt-6 font-mono text-xl font-semibold tracking-tight sm:text-2xl">
+          {{ .title }}
+        </h3>
+        <p class="mt-4 text-base leading-relaxed text-base-content/65">{{ .text }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
