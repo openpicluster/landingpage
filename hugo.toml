@@ -4,7 +4,7 @@
 
 baseURL = "/"
 locale = "de"
-title = "OpenPiCluster"
+title = "Open Pi Cluster"
 disableKinds = ["taxonomy", "term"]
 relativeURLs = true
 
